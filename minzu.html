@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>民族关系</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Kaiti",SimSun,serif;}
+        body{
+             background:
+             linear-gradient(90deg,var(--cream),var(--line));
+        }
+        :root{
+            --navy:#002b5c;
+            --navy2:#516d8f;
+            --red:#b33a2a;
+            --gold:#c9a24b;
+            --cream:#f3ead6;
+            --ink:#2b2620;
+            --paper:#fffdf8;
+            --line:#e0d3b3;
+        }
+         .top-header {
+            position:sticky;
+            top:0;
+            z-index:100;
+            color: #fff;
+            background:
+            linear-gradient(90deg,var(--navy),var(--navy2));
+            box-shadow:0 3px 12px rgba(0,0,0,.25);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 96px;
+            width: 100%;
+            max-width: 94%;
+            margin: 0 auto;   
+            padding: 0 15px;
+        }
+        .logo-mark {
+            width: 64px; 
+            height: 64px;
+            border: 2px solid #f3d98b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            font-family:Microsoft YaHei;
+            justify-content: center;
+            font-size: 26px;
+            color: #f3d98b;
+            margin-right: 14px;
+        }
+        .left{
+            display:flex;
+            align-items:center;
+        }
+        .logo-text h1 {
+            font-family:Microsoft YaHei;
+            font-size: 30px;
+            letter-spacing: 6px;
+            color: #fff;           
+        }
+        .logo-text p {
+            font-family:Microsoft YaHei;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #c9d6ea;
+            line-height: 1;
+            margin: 10px 0 0;
+        }
+        .right h2{
+            font-family:Microsoft YaHei;
+            font-size: 25px;
+            letter-spacing: 6px;
+            color: #fff;
+           
+        }
+        /* 导航列表重置 */
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item > a {
+             display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 18px;
+        }
+
+/* 下拉这一项：作为子菜单的定位父级 */
+        .dropdown {
+            position: relative;
+        }
+
+/* 子菜单：默认藏起来，绝对定位在父项正下方 */
+        .dropdown-menu {
+            list-style: none;
+            margin: 0;
+            padding: 6px 0;
+            position: absolute;
+            top: 100%;          /* 紧贴父项底部 */
+            left: 50%;
+            min-width: 140px;
+            background: #859ab7; 
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.25);
+            display: none;       /* 默认隐藏 */
+            z-index: 200;
+            }
+
+/* 鼠标悬停在“天下格局”上 → 展开子菜单 */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            }
+
+/* 子菜单项文字 */
+        .dropdown-menu li a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 16px;
+        }
+
+/* 子菜单项鼠标悬停变色 */
+        .dropdown-menu li a:hover {
+            background: #516d8f;
+        }
+        .container{
+            width:93%;
+            max-width:1080px;
+            background:white;
+            margin:30px auto;
+            padding:24px;
+            border-radius:12px;
+        }
+        h2{
+            font-family: Microsoft YaHei;
+            text-align:center;
+            color:#283e62;
+            margin-top:20px;
+            font-size:28px;
+        }
+        .p{
+          text-align:center;
+          color:#6b5d3f;
+          font-size:15px;
+          margin-top:20px;
+          margin-bottom:30px;
+        }
+        img{width:50%;border-radius:8px;margin:16px 0;}
+        h3{
+            font-family: Microsoft YaHei;
+        }
+        .z {
+            display: flex;              /* 开启弹性布局 */
+            gap: 24px;                  /* 图片和文字之间的距离 */
+            align-items: flex-start;    /* 顶部对齐 */
+            margin-top: 20px;
+        }
+        .zc{
+            width: 55%;                  /* 文字占右边55% */
+            font-size:18px;
+        }
+        a{ text-decoration:none;color:inherit;}
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin:24px 0;
+            font-size:18px;
+        }
+        th,td{
+            border:1px solid #999;
+            padding:12px;
+            text-align:center;
+        }
+        th{background:#426192;color:#fff;}
+        tr:nth-child(even){background:#fefeff;}
+        tr:nth-child(odd){background:#e9edef;}
+        ul,ol{margin:15px 30px;line-height:1.8; font-size:18px;}
+        audio,video{width:100%;margin:16px 0;}
+        #backTop{
+            position:fixed;
+            right:24px;
+            bottom:30px;
+            width:48px;height:48px;
+            background:#303d52;color:#fff;
+            border:none;
+            border-radius:50%;
+            cursor:pointer;
+            display:none;
+            transition:0.3s;
+        }
+        #backTop:hover{background:#acb7c7;}
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#16345e;
+            color:white;
+            margin-top:40px;
+        }
+        footer a{
+            color: antiquewhite;
+        }
+        footer a:hover{
+            color: #acb7c7;
+        }
+    </style>
+</head>
+<body>
+     <header class="top-header">
+        <div class="header-inner">
+            <div class="left">
+                <div class="logo-mark">唐</div>
+                <div class="logo-text">
+                    <a href="index.html"><h1>大唐风华</h1></a>
+                    <p>TANG DYNASTY</p>                   
+                </div>
+                </div>
+                <div class="right">
+                 <div class="nav"></div>
+                 <ul class="nav-list">
+                     <li class="nav-item dropdown">
+                        <h2>天下格局：民族关系</h2>
+                        <!-- 下拉子菜单，默认隐藏，鼠标放上去才出现 -->
+                        <ul class="dropdown-menu">
+                            <li><a href="minzu.html">民族关系</a ></li>
+                            <li><a href="waijiao.html">对外交往</a ></li>
+                            <li><a href="yingxiang.html">历史影响</a ></li>
+                        </ul>
+                     </li>
+                    </ul>
+                </div>
+                </div>
+        </div>
+    </header>
+    <h2>天下格局：民族关系</h2>
+    <p class="p">唐朝推行开明包容的民族政策，秉持“华夷一家”理念，尊重各民族风俗习惯，推动边疆与中原深度交融。</p >
+    <div class="container">                 
+        <h3>一、开明民族政策</h3>
+        <div class="z">
+        <img src="images/minzu.jpg" alt="文成公主入藏">
+        <div class="zc">
+        <ol type="1">
+            <li>设立羁縻府州，尊重少数民族原有部落习俗，任用本民族首领管理地方;</li>          
+            <li>推行和亲，文成公主入藏嫁给松赞干布，带去农耕、手工业技术与典籍，促进唐蕃友好;</li>
+            <li>重用少数民族人才，允许少数民族在长安定居、做官;</li>
+            <li>唐太宗被各族尊称为天可汗，各族之间往来通道通畅。</li>
+        </ol>
+        </div>
+        </div>
+         <h4>视频：文成公主入藏短片</h4>
+        <video controls>
+            <source src="videos/minzu.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="container"> 
+        <h3>二、民族交融</h3>
+        <p>在开明政策的推动下，民族交融不断加深,各民族经济文化相互借鉴，交流频繁，造就了包容开放的盛唐风貌。</p>
+        <table>  
+        <tr>
+            <th>交融领域</th>
+            <th>具体表现</th>
+            <th>影响</th>
+        </tr>
+        <tr>
+            <td>服饰</td>
+            <td>胡服、胡帽在中原流行</td>
+            <td>改变中原穿搭风尚，服饰多元</td>
+        </tr>
+        <tr>
+            <td>乐舞</td>
+            <td>胡旋舞、琵琶乐传入中原</td>
+            <td>丰富唐代艺术，乐舞更加多彩</td>
+        </tr>
+        <tr>
+            <td>饮食</td>
+            <td>胡饼、奶酪进入百姓生活</td>
+            <td>饮食结构更加丰富，胡食风靡</td>
+        </tr>
+        </table>
+        <h4>音频：盛唐民族乐舞</h4>
+        <audio controls>
+            <source src="audio/mimzu.mp3" type="audio/mpeg">
+        </audio>
+        <h4>影响</h4>
+        <ul>
+            <li>积极：促进各民族交往交流交融，推动中外经济文化互通，造就盛唐繁荣，奠定多民族国家发展基础。</li>
+            <li>局限：本质是封建王朝的统治策略，服务于唐朝稳定边疆。</li>
+        </ul>
+       
+    </div>
+    <button id="backTop">↑</button>
+     <footer class="site-footer">
+        <p style="line-height:1.5"> &copy; 大唐风华</p>
+        <p style="margin-top:8px;line-height:1.5";>
+            更多：<a href="https://www.bilibili.com/video/BV1vh4y1k7ZB/" target="_blank">唐代民族关系</a>
+        </p>
+    </footer>
+    <script>
+        const btn = document.getElementById('backTop');
+        window.addEventListener('scroll',()=>{
+            if(window.scrollY>200) btn.style.display='block';
+            else btn.style.display='none';
+        })
+        btn.onclick = ()=>{
+            window.scrollTo({top:0,behavior:'smooth'})
+        }
+    </script>
+</body>
+</html>

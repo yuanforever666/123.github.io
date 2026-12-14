@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对外交往</title>
+    <style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:"KaiTi";
+    color:var(--ink);
+    background: 
+    linear-gradient(90deg,var(--cream),var(--line));
+    line-height:1.8;
+  }
+a{text-decoration:none;color:inherit;}
+img,video{display:block;max-width:50%;}
+          .container{
+            width:min(1080px,92%);
+            margin:0 auto;
+          }
+          :root{
+            --navy:#002b5c;
+            --navy2:#516d8f;
+            --red:#b33a2a;
+            --gold:#c9a24b;
+            --cream:#f3ead6;
+            --ink:#2b2620;
+            --paper:#fffdf8;
+            --line:#e8d7ad;
+          }
+         .top-header {
+            position:sticky;
+            top:0;
+            z-index:100;
+            color: #fff;
+            background:
+            linear-gradient(90deg,var(--navy),var(--navy2));
+            box-shadow:0 3px 12px rgba(0,0,0,.25);
+          }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 96px;
+            width: 100%;
+            max-width: 94%;
+            margin: 0 auto;   
+            padding: 0 15px;
+          }
+        .logo-mark {
+            width: 64px;
+            height: 64px;
+            border: 2px solid #f3d98b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            font-family:Microsoft YaHei;
+            justify-content: center;
+            font-size: 26px;
+            color: #f3d98b;
+            margin-right: 14px;
+          }
+        .left{
+            display:flex;
+            align-items:center;
+          }
+        .logo-text h1 {
+            font-family:Microsoft YaHei;
+            font-size: 30px;
+            letter-spacing: 6px;
+            color: #fff;  
+          }
+        .logo-text p {
+            font-family:Microsoft YaHei;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #c9d6ea;
+            line-height: 1;
+            margin: 4px 0 0;
+          }
+        .right h2{
+            font-family:Microsoft YaHei;
+            font-size: 25px;
+            letter-spacing: 6px;
+            color: #fff;
+            
+        }
+        /* 导航列表重置 */
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item > a {
+             display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 18px;
+        }
+
+/* 下拉这一项：作为子菜单的定位父级 */
+        .dropdown {
+            position: relative;
+        }
+
+/* 子菜单：默认藏起来，绝对定位在父项正下方 */
+        .dropdown-menu {
+            list-style: none;
+            margin: 0;
+            padding: 6px 0;
+            position: absolute;
+            top: 100%;          /* 紧贴父项底部 */
+            left: 50%;
+            min-width: 140px;
+            background: #859ab7;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.25);
+            display: none;       /* 默认隐藏 */
+            z-index: 200;
+            }
+
+/* 鼠标悬停在“天下格局”上 → 展开子菜单 */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            }
+
+/* 子菜单项文字 */
+        .dropdown-menu li a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 16px;
+        }
+
+/* 子菜单项鼠标悬停变色 */
+        .dropdown-menu li a:hover {
+            background: #516d8f;
+        }
+        h2{
+            font-family: Microsoft YaHei;
+            text-align:center;
+            color:#283e62;
+            margin-top:20px;
+            font-size:28px;
+        }
+         h3{
+            font-family: Microsoft YaHei;
+        }
+        
+        .p{
+          text-align:center;
+          color:#6b5d3f;
+          font-size:15px;
+          margin-bottom:30px;
+        }
+        .a,.b,.c{width:1080px;
+           border: 2px solid #e8d7ad;
+           padding:15px;
+           display:flex;  /*核心！弹性布局实现左右并排*/
+           gap:20px;      /*图片和文字之间的空隙*/
+           align-items:center; /*垂直居中*/
+           background-color:#f8f2e4;
+          }
+          .a1,.b1,.c1{
+            flex:1; /*文字自动占剩下所有宽度*/
+            line-height:1.8;
+            font-size:16px;
+          }
+        #backTop{position:fixed;
+          right:26px;
+          bottom:30px;
+          width:46px;
+          height:46px;
+          border-radius:50%;
+          background:var(--navy);color:#fff;
+          border:none;
+          font-size:20px;
+          cursor:pointer;
+          display:none;
+          z-index:200;
+          box-shadow:0 6px 16px rgba(0,0,0,.3);
+          transition:background .3s,
+          transform .3s;
+        }
+#backTop:hover{background:var(--red);transform:translateY(-3px);}
+footer{
+            text-align:center;
+            padding:20px;
+            background:#16345e;
+            color:white;
+            margin-top:40px;
+        }
+        footer a{
+            color: antiquewhite;
+        }
+        footer a:hover{
+            color: #acb7c7;
+        }
+</style>
+</head>
+<body>
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="left">
+                <div class="logo-mark">唐</div>
+                <div class="logo-text">
+                  <a href="index.html"><h1>大唐风华</h1></a>
+                    <p>TANG DYNASTY</p>                   
+                </div>
+                </div>
+                <div class="right">
+                 <div class="nav"></div>
+                 <ul class="nav-list">
+                     <li class="nav-item dropdown">
+                        <h2>天下格局：对外交往</h2>
+                        <ul class="dropdown-menu">
+                            <li><a href="minzu.html">民族关系</a ></li>
+                            <li><a href="waijiao.html">对外交往</a ></li>
+                            <li><a href="yingxiang.html">历史影响</a ></li>
+                        </ul>
+                     </li>
+                    </ul>
+                </div>
+                </div>
+        </div>
+    </header>
+    
+<div class="container">
+  <h2>天下格局：对外交往</h2>
+  <p class="p">海陆并举、开放包容，长安成为当时世界文明交流的中心</p>
+      <div>
+        <marquee direction="up" behavior="scroll" width="500px" height="35px" scrolldelay="100"><span>玄奘西行  </span><span>鉴真东渡  </span><span>丝绸之路  </span><span>多国交流  </span></marquee>
+      </div>   
+  <div class="a">
+    <img src="images/waijiao1.jpg" alt="玄奘西行">
+    <div class="a1">
+      <h3>玄奘西行</h3>
+      <p>唐贞观年间，玄奘前往天竺研习佛教。归国后，他主持佛经翻译工作，口述完成《大唐西域记》。该书记载了中亚、南亚地区的地理、物产、风俗，为研究古代西域与南亚历史提供了重要文献，推动了中国与古印度的文化交流。</p>
+    </div>
+  </div>
+  <div class="b">
+    <img src="images/waijiao2.jpg" alt="鉴真东渡">
+    <div class="b1">
+      <h3>鉴真东渡</h3>
+      <p>鉴真历经多次尝试，最终抵达日本。他向日本传播佛教教义，同时带去唐代的建筑、雕塑、医药、书法等技术与文化，促进了日本相关领域的发展，是中日文化交流的重要史实。</p>
+    </div>
+  </div>  
+  <div class="c">
+    <video controls>
+      <source src="videos/waijiao.mp4" type="video/mp4">
+    </video>
+    <div class="c1">
+      <h3>丝绸之路与多国交流</h3>
+      <p>陆上丝绸之路进一步发展，中原的丝绸、瓷器等商品向外输出，域外物产、艺术、宗教传入中国。海上丝绸之路逐步兴盛。日本、新罗等国派遣遣唐使、留学生来到唐朝，学习唐朝的制度、文化与生产技术。唐朝与亚洲诸多地区建立联系，实现了大范围的文明互动。</p>
+    </div>
+  </div>
+</div>     
+<button id="backTop">↑</button>
+<footer class="site-footer">
+        <p style="line-height:1.5"> &copy; 大唐风华</p>
+        <p style="margin-top:8px;line-height:1.5";>
+            更多：<a href="https://baike.baidu.com/item/%E5%94%90%E6%9C%9D%E5%A4%96%E4%BA%A4/52712865" target="_blank">唐代外交</a>
+        </p>
+</footer>
+<script>
+var backTop=document.getElementById("backTop");
+window.addEventListener("scroll",function(){backTop.style.display=window.scrollY>300?"block":"none";});
+backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+</script>
+</body>
+</html>

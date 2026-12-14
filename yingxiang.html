@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Kaiti",SimSun,serif;}
+        body{
+             background:
+             linear-gradient(90deg,var(--cream),var(--line));
+        }
+        :root{
+            --navy:#002b5c;
+            --navy2:#516d8f;
+            --red:#b33a2a;
+            --gold:#c9a24b;
+            --cream:#f3ead6;
+            --ink:#2b2620;
+            --paper:#fffdf8;
+            --line:#e8d7ad;
+        }
+         .top-header {
+            position:sticky;
+            top:0;
+            z-index:100;
+            color: #fff;
+            background:
+            linear-gradient(90deg,var(--navy),var(--navy2));
+            box-shadow:0 3px 12px rgba(0,0,0,.25);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 96px;
+            width: 100%;
+            max-width: 94%;
+            margin: 0 auto;   
+            padding: 0 15px;
+        }
+        .logo-mark {
+            width: 64px;
+            height: 64px;
+            border: 2px solid #f3d98b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            font-family:Microsoft YaHei;
+            justify-content: center;
+            font-size: 26px;
+            color: #f3d98b;
+            margin-right: 14px;
+        }
+        .left{
+            display:flex;
+            align-items:center;
+        }
+        .logo-text h1 {
+            font-family:Microsoft YaHei;
+            font-size: 30px;
+            letter-spacing: 6px;
+            color: #fff;           
+        }
+        .logo-text p {
+            font-family:Microsoft YaHei;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #c9d6ea;
+        }
+        .right h2{
+            font-family:Microsoft YaHei;
+            font-size: 25px;
+            letter-spacing: 6px;
+            color: #fff;
+           
+        }
+        /* 导航列表重置 */
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item > a {
+             display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 18px;
+        }
+
+/* 下拉这一项：作为子菜单的定位父级 */
+        .dropdown {
+            position: relative;
+        }
+
+/* 子菜单：默认藏起来，绝对定位在父项正下方 */
+        .dropdown-menu {
+            list-style: none;
+            margin: 0;
+            padding: 6px 0;
+            position: absolute;
+            top: 100%;          /* 紧贴父项底部 */
+            left: 50%;
+            min-width: 140px;
+            background: #859ab7;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.25);
+            display: none;       /* 默认隐藏 */
+            z-index: 200;
+            }
+
+/* 鼠标悬停在“天下格局”上 → 展开子菜单 */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            }
+
+/* 子菜单项文字 */
+        .dropdown-menu li a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 16px;
+        }
+
+/* 子菜单项鼠标悬停变色 */
+        .dropdown-menu li a:hover {
+            background: #516d8f;
+        }
+        a{text-decoration:none;color:inherit;}
+
+
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#16345e;
+            color:white;
+            margin-top:40px;
+        }
+        footer a{
+            color: antiquewhite;
+        }
+        footer a:hover{
+            color: #acb7c7;
+        }
+        .con{
+             width:min(1080px,92%);
+             margin:0 auto;
+        }
+         h2{
+            font-family: Microsoft YaHei;
+            text-align:center;
+            color:#283e62;
+            margin-top:20px;
+            font-size:28px;
+        }
+         h3{
+            font-family: Microsoft YaHei;
+        }
+        
+        .p{
+          text-align:center;
+          color:#6b5d3f;
+          font-size:15px;
+          margin-top:10px;
+          margin-bottom:30px;
+        }
+        .a,.b{width:1080px;
+           border: 2px solid #e8d7ad;
+           padding:15px;
+           display:flex;  /*核心！弹性布局实现左右并排*/
+           gap:20px;      /*图片和文字之间的空隙*/
+           align-items:center; /*垂直居中*/
+           background-color:#f8f2e4;
+        }
+          .a1,.b1{
+            flex:1; /*文字自动占剩下所有宽度*/
+            line-height:1.8;
+            font-size:16px;
+          }
+          img,video{display:block;max-width:50%;}
+        
+    </style>
+</head>
+<body>
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="left">
+                <div class="logo-mark">唐</div>
+                <div class="logo-text">
+                  <a href="index.html"><h1>大唐风华</h1></a>
+                    <p>TANG DYNASTY</p>                   
+                </div>
+                </div>
+                <div class="right">
+                 <div class="nav"></div>
+                 <ul class="nav-list">
+                     <li class="nav-item dropdown">
+                        <h2>天下格局：历史影响</h2>
+                        <ul class="dropdown-menu">
+                            <li><a href="minzu.html">民族关系</a ></li>
+                            <li><a href="waijiao.html">对外交往</a ></li>
+                            <li><a href="yingxiang.html">历史影响</a ></li>
+                        </ul>
+                     </li>
+                    </ul>
+                </div>
+                </div>
+        </div>
+    </header>
+    <div class="con">
+        <h2>天下格局：历史影响</h2>
+        <p class="p">唐朝促进民族交融，辉煌文化向外传播，推动东亚乃至世界文明发展。</p>
+        <div class="a">
+          <img src="images/yingxiang.jpg" alt="唐长安大明宫">
+            <div class="a1">
+                <h3>国内传承</h3>
+                <p>唐朝开明的民族政策推动了各民族之间深度交融。边疆各族的物产、风俗、艺术源源不断传入中原，丰富了中华文明的内涵。同时，大唐在制度、文学、书法、绘画、科技等领域取得辉煌成就，形成厚重的文化积淀。这些成果被后世继承发展，筑牢了中华民族多元一体的格局，使得中华文明在兼容并蓄中不断延续、生生不息。</p>
+            </div>  
+        </div>
+        <div class="b">
+            <video controls>
+                <source src="videos/yingxiang.mp4" type="video/mp4">
+            </video>
+            <div class="b1">
+            <h3>东亚文化圈</h3>
+            <p>唐朝强大的国力与繁荣的文化向外辐射，形成以唐朝为中心的东亚文化圈。日本、新罗等国频繁派遣使者与留学生来到长安，学习唐朝的典章制度、汉字、儒学、建筑、服饰与科举文化。 各国借鉴唐制改革本国治理模式，汉字文化、思想习俗广泛传播，推动了东亚地区文明的共同进步，在世界范围内彰显出大唐开放包容的文明影响力。</p>
+        </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p style="line-height:1.5"> &copy; 大唐风华</p>
+        <p style="margin-top:8px;line-height:1.5";>
+            更多：<a href="https://baike.baidu.com/item/唐朝" target="_blank">唐朝百度百科</a>
+        </p>
+    </footer>
+</body>
+</html>

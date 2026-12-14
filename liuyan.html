@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#002b5c;--navy2:#12407a;--red:#b33a2a;--gold:#c9a24b;--cream:#f3ead6;--ink:#2b2620;--paper:#fffdf8;--line:#e0d3b3;}
+body{font-family:"KaiTi","SimSun",serif;color:var(--ink);background:var(--cream);line-height:1.8;}
+        .top-header {
+            position:sticky;
+            top:0;
+            z-index:100;
+            color: #fff;
+            background-color:#16345e;
+            box-shadow:0 3px 12px rgba(0,0,0,.25);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 96px;
+            width: 100%;
+            max-width: 94%;
+            margin: 0 auto;   
+            padding: 0 15px;
+        }
+        .logo-mark {
+            width: 64px;
+            height: 64px;
+            border: 2px solid #f3d98b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            font-family:Microsoft YaHei;
+            justify-content: center;
+            font-size: 26px;
+            color: #f3d98b;
+            margin-right: 14px;
+        }
+        .left{
+            display:flex;
+            align-items:center;
+        }
+        .logo-text h1 {
+            font-family:Microsoft YaHei;
+            font-size: 30px;
+            letter-spacing: 6px;
+            color: #fff;           
+        }
+        .logo-text p{
+            font-family:Microsoft YaHei;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #c9d6ea;
+        }
+a{text-decoration:none;color:inherit;}
+ul,ol{list-style:none;}
+         .container{
+            width:93%;
+            max-width:1080px;
+            background:white;
+            margin:30px auto;
+            padding:24px;
+            border-radius:12px;
+        }
+.page-title{font-size:30px;color:var(--navy);text-align:center;margin:30px 0 8px;letter-spacing:3px;}
+.article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:24px;}
+
+.form-box{max-width:560px;margin:0 auto;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;margin-bottom:6px;font-weight:700;color:var(--navy);font-size:15px;}
+.form-group input,.form-group textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:15px;background:#fff;}
+.form-msg{font-size:13px;color:var(--red);min-height:18px;margin-top:4px;}
+.submit-btn{width:100%;padding:12px;border:none;border-radius:8px;background:var(--red);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:background .3s,transform .3s;}
+.submit-btn:hover{background:var(--navy);transform:translateY(-2px);}
+
+</style>
+
+</head>
+<body>
+  <header class="top-header">
+        <div class="header-inner">
+            <div class="left">
+                <div class="logo-mark">唐</div>
+                <div class="logo-text">
+                  <a href="index.html"><h1>大唐风华</h1></a>
+                    <p>TANG DYNASTY</p>                   
+                </div>
+              </div>
+          </div>
+  </header>
+  <div class="container">
+  <h1 class="page-title">留言簿</h1>
+  <div class="article">
+    <form class="form-box" id="guestForm">
+      <div class="form-group">
+        <label for="gName">昵称</label>
+        <input type="text" id="gName" placeholder="请输入昵称">
+      </div>
+      <div class="form-group">
+        <label for="gText">留言内容
+        <textarea id="gText" rows="3" placeholder="写下你对盛唐历史的感想……"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">发布留言</button>
+     </label>
+     <script>
+      const form = document.getElementById('guestForm');
+      form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('gName').value.trim();
+      const text = document.getElementById('gText').value.trim();
+      if (!name || !text) {
+      alert('请先填写昵称和留言内容！');
+      return;
+      }
+      alert('留言发布成功！感谢你的留言～');
+      form.reset();
+      });
+    </script>
+    </form>
+  </div>
+</div>
+</body>
+</html>
